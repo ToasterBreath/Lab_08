@@ -1,18 +1,9 @@
 import java.io.*;
 import java.util.*;
 
-/**
- * Utility class providing core tag extraction and stop-word filtering functionality.
- */
+
 public class TagExtractor {
 
-    /**
-     * Loads stop words from the specified file into a TreeSet of lowercase words.
-     *
-     * @param stopWordsFile the text file containing stop words (one or more per line)
-     * @return a Set of lowercase stop words
-     * @throws IOException if an error occurs reading the file
-     */
     public static Set<String> loadStopWords(File stopWordsFile) throws IOException {
         if (stopWordsFile == null || !stopWordsFile.exists()) {
             throw new FileNotFoundException("Stop words file does not exist.");
@@ -34,15 +25,6 @@ public class TagExtractor {
         return stopWords;
     }
 
-    /**
-     * Scans the source text file, filters out stop words and non-letter characters,
-     * and counts the frequency of each extracted word tag.
-     *
-     * @param sourceFile the source text document to scan
-     * @param stopWords  set of stop/noise words to exclude (case-insensitive)
-     * @return a sorted Map of word tags to their frequency counts
-     * @throws IOException if an error occurs reading the file
-     */
     public static Map<String, Integer> extractTags(File sourceFile, Set<String> stopWords) throws IOException {
         if (sourceFile == null || !sourceFile.exists()) {
             throw new FileNotFoundException("Source file does not exist.");
@@ -57,13 +39,6 @@ public class TagExtractor {
         return tagMap;
     }
 
-    /**
-     * Scans a string of text, filters out stop words, and counts word frequencies.
-     *
-     * @param text      the input text to scan
-     * @param stopWords set of stop words to filter out
-     * @return a sorted Map of word tags to their frequency counts
-     */
     public static Map<String, Integer> extractTagsFromText(String text, Set<String> stopWords) {
         Map<String, Integer> tagMap = new TreeMap<>();
         if (text != null && !text.isEmpty()) {
@@ -72,10 +47,6 @@ public class TagExtractor {
         return tagMap;
     }
 
-    /**
-     * Helper method to process a single line/block of text, extracting clean lowercase words
-     * and counting them in the map if they are not in the stop words set.
-     */
     private static void processLine(String line, Set<String> stopWords, Map<String, Integer> tagMap) {
         String[] tokens = line.split("[^a-zA-Z]+");
         for (String token : tokens) {
@@ -90,14 +61,6 @@ public class TagExtractor {
         }
     }
 
-    /**
-     * Formats the extracted tag map into a structured, readable string report.
-     *
-     * @param tagMap             the map of extracted tags and frequencies
-     * @param sourceFileName     name of the source file
-     * @param stopWordsFileName  name of the stop words file
-     * @return formatted report string
-     */
     public static String formatReport(Map<String, Integer> tagMap, String sourceFileName, String stopWordsFileName) {
         StringBuilder sb = new StringBuilder();
         sb.append(String.format("Extracted Tags Report%n"));
@@ -124,15 +87,6 @@ public class TagExtractor {
         return sb.toString();
     }
 
-    /**
-     * Saves the extracted tags and frequencies to the given output file.
-     *
-     * @param outputFile         destination file
-     * @param tagMap             extracted tags and their frequencies
-     * @param sourceFileName     source file name for the header
-     * @param stopWordsFileName  stop words file name for the header
-     * @throws IOException if saving fails
-     */
     public static void saveTagsToFile(File outputFile, Map<String, Integer> tagMap,
                                       String sourceFileName, String stopWordsFileName) throws IOException {
         if (outputFile == null) {

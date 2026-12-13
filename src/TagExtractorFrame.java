@@ -9,9 +9,6 @@ import java.io.IOException;
 import java.util.Map;
 import java.util.Set;
 
-/**
- * Main GUI Frame for the Tag Extractor application.
- */
 public class TagExtractorFrame extends JFrame {
 
     private JLabel sourceFileNameLabel;
@@ -175,9 +172,6 @@ public class TagExtractorFrame extends JFrame {
         quitButton.addActionListener(e -> System.exit(0));
     }
 
-    /**
-     * Opens a JFileChooser dialog to select the source text file.
-     */
     public void handleChooseSourceFile() {
         JFileChooser chooser = new JFileChooser(selectedSourceFile != null ? selectedSourceFile.getParentFile() : new File("."));
         chooser.setDialogTitle("Select Source Text File");
@@ -190,9 +184,6 @@ public class TagExtractorFrame extends JFrame {
         }
     }
 
-    /**
-     * Opens a JFileChooser dialog to select the stop words file and loads it.
-     */
     public void handleChooseStopWordsFile() {
         JFileChooser chooser = new JFileChooser(selectedStopWordsFile != null ? selectedStopWordsFile.getParentFile() : new File("."));
         chooser.setDialogTitle("Select Stop Words File");
@@ -217,9 +208,6 @@ public class TagExtractorFrame extends JFrame {
         }
     }
 
-    /**
-     * Performs tag extraction from the chosen source text file using the loaded stop words.
-     */
     public void handleExtractTags() {
         if (selectedSourceFile == null) {
             JOptionPane.showMessageDialog(this,
@@ -265,9 +253,6 @@ public class TagExtractorFrame extends JFrame {
         }
     }
 
-    /**
-     * Prompts the user with a JFileChooser save dialog to save extracted tags to a file.
-     */
     public void handleSaveTags() {
         if (extractedTags == null || extractedTags.isEmpty()) {
             JOptionPane.showMessageDialog(this,
@@ -317,9 +302,6 @@ public class TagExtractorFrame extends JFrame {
         }
     }
 
-    /**
-     * Clears all file selections and output display.
-     */
     public void handleClear() {
         selectedSourceFile = null;
         selectedStopWordsFile = null;
